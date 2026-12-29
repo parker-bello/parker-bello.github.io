@@ -33,30 +33,20 @@
   ol li{margin-bottom:8px}
   footer{margin-top:48px;color:var(--muted);font-size:.9rem}
   nav{align-items:baseline}
-  nav strong{font-size:2.4rem}
+  nav{justify-content:flex-end}
+  .intro{font-size:1.3rem;line-height:1.5;margin:10px 0 18px}
+  .stats{margin:18px 0 4px}
 </style>
 </head>
 <body>
 <main>
   <nav>
-    <strong>Parker Bello</strong>
     <span><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></span>
   </nav>
   <header>
-    <p class="muted">Economics and statistics · San Diego State University</p>
-    <h1 class="hero">I use data to test questions I'm curious about.</h1>
+    <h1 class="hero">Hi, I'm Parker.</h1>
+    <p class="intro">I am currently a student studying Economics and Statistics at San Diego State University and I like to use data to test questions I'm curious about.</p>
     <p>From welfare income to Champions League odds, I build analyses in R and work out what the results can and can't tell us.</p>
-    <div class="links">
-      <a href="#projects">See the projects</a>
-      <a href="parker-bello-resume-website.pdf">Resume (PDF)</a>
-    </div>
-    <div class="stats">
-      <div><b>100,000</b>simulated seasons behind my PSG forecast</div>
-      <div><b>36</b>clubs rated in the title model</div>
-      <div><b>10.1%</b>PSG's simulated title chance, on data through Oct. 14, 2026</div>
-    </div>
-  </header>
-
   <section>
     <h2>How I work</h2>
     <ol>
@@ -66,7 +56,11 @@
       <li><strong>State the limits</strong> and what to improve next.</li>
     </ol>
   </section>
-
+    <div class="links">
+      <a href="#projects">See the projects</a>
+      <a href="parker-bello-resume-website.pdf">Resume (PDF)</a>
+    </div>
+  </header>
 
   <section id="projects">
     <h2>Projects</h2>
@@ -74,6 +68,11 @@
     <p class="muted">Personal project, in progress - RStudio - built with AI assistance</p>
     <p><strong>Question:</strong> how likely is PSG to win the Champions League for a third year in a row? How does its title chance compare with other clubs?</p>
     <p><strong>Method:</strong> each club has an Elo strength rating, match goals follow a Poisson model, and the season is simulated 100,000 times. Penalty shootouts are treated as 50/50. These results use match data through October 14, 2026.</p>
+    <div class="stats">
+      <div><b>100,000</b>simulated seasons behind my PSG forecast</div>
+      <div><b>36</b>clubs rated in the title model</div>
+      <div><b>10.1%</b>PSG's simulated title chance, on data through Oct. 14, 2026</div>
+    </div>
     <figure><a href="psg-title-odds.png"><img src="psg-title-odds.png" alt="Bar chart of title probability: Arsenal 19.5%, Bayern Munich 17.8%, Barcelona 16.8%, Manchester City 14.4%, Real Madrid 7.7%, Paris Saint-Germain 6.7%" loading="lazy"></a><figcaption>Arsenal ranks first mainly because it has the highest rating entered. This chart ignores results already played and uses random league fixtures.</figcaption></figure>
     <figure><a href="psg-run-ends.png"><img src="psg-run-ends.png" alt="Bar chart of where PSG's run ends: round of 16 exit 29.4%, quarter-final 23.3%, semi-final 17.2%, lost final 10.5%, champions 10.1%" loading="lazy"></a><figcaption>PSG's own path, including its first two results and remaining fixtures, gives a 10.1% title chance. The two charts differ because of these inputs.</figcaption></figure>
     <figure><a href="psg-sensitivity.png"><img src="psg-sensitivity.png" alt="Grid showing PSG title probability from 1% to 36% as its rating and the difficulty of the draw change" loading="lazy"></a><figcaption>The title chance moves a lot with PSG's assumed strength and the difficulty of the draw.</figcaption></figure>
@@ -83,6 +82,11 @@
     <p class="muted">ECON 301 group final project - RStudio - built with AI assistance</p>
     <p><strong>My role:</strong> I proposed the research question, selected the outcome and explanatory variables, and built the R script, checking and refining AI-generated code.</p>
     <p><strong>Data:</strong> 2026 ASEC sample of 108,759 people, with welfare income for 2025. Only 566 (0.52%) reported any. These charts are unweighted and describe the sample, so they don't show cause and effect.</p>
+    <div class="stats">
+      <div><b>108,759</b>people in the 2026 ASEC sample</div>
+      <div><b>0.52%</b>reported any welfare income (566 people)</div>
+      <div><b>1.11%</b>of people with a disability received it, compared with 0.43% without</div>
+    </div>
     <figure><a href="welfare-disability.png"><img src="welfare-disability.png" alt="Chart of welfare income by disability status: 1.11% of people with a disability received it, compared with 0.43% without" loading="lazy"></a><figcaption>People with a disability were more likely to report welfare income: 1.11% compared with 0.43%.</figcaption></figure>
     <figure><a href="welfare-marital.png"><img src="welfare-marital.png" alt="Chart of welfare income by marital status: 1.74% of separated people received it, compared with 0.24% of married people with a spouse present" loading="lazy"></a><figcaption>Separated people had the highest share receiving it (1.74%), and married people with a spouse present the lowest (0.24%).</figcaption></figure>
     <figure><a href="welfare-education.png"><img src="welfare-education.png" alt="Scatter of recipients' welfare income by years of education with nearly flat fitted lines" loading="lazy"></a><figcaption>Among recipients, the fitted amount changes very little with years of education.</figcaption></figure>
