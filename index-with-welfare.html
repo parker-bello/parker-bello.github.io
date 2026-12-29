@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parker Bello</title>
+<meta name="description" content="Parker Bello, economics student with a statistics minor at San Diego State University.">
+<style>
+  :root{--bg:#f8faf7;--text:#1b241e;--muted:#56665b;--line:#d8e2d8;--accent:#1e6b43;}
+  @media (prefers-color-scheme:dark){:root{--bg:#111713;--text:#e6ebe6;--muted:#9fb0a4;--line:#27332b;--accent:#7fd0a0;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:720px;margin:0 auto;padding:56px 20px 40px}
+  h1{font-size:2.4rem;line-height:1.15;margin:0 0 6px}
+  h2{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px;margin:44px 0 16px}
+  h3{font-size:1.05rem;margin:22px 0 2px}
+  p{margin:0 0 10px}
+  ul{margin:6px 0;padding-left:20px}
+  a{color:var(--accent)}
+  .muted{color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .links a{border:1px solid var(--accent);border-radius:6px;padding:8px 16px;text-decoration:none}
+  figure{margin:20px 0}
+  img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+  figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
+  html{scroll-behavior:smooth}
+  nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-bottom:56px}
+  nav a{text-decoration:none;margin-left:16px}
+  .hero{font-size:clamp(1.9rem,6vw,2.8rem)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:36px}
+  .stats div{border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stats b{display:block;font-size:1.8rem;color:var(--accent);line-height:1.2}
+  ol li{margin-bottom:8px}
+  footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <strong>Parker Bello</strong>
+    <span><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+  </nav>
+  <header>
+    <p class="muted">Economics and statistics · San Diego State University</p>
+    <h1 class="hero">I use data to test questions I'm curious about.</h1>
+    <p>From welfare income to Champions League odds, I build analyses in R and work out what the results can and can't tell us.</p>
+    <div class="links">
+      <a href="#projects">See the projects</a>
+      <a href="parker-bello-resume.pdf">Resume (PDF)</a>
+    </div>
+    <div class="stats">
+      <div><b>100,000</b>simulated seasons behind my PSG forecast</div>
+      <div><b>36</b>clubs rated in the title model</div>
+      <div><b>10.1%</b>PSG's simulated title chance, on data through Oct. 14, 2026</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>How I work</h2>
+    <ol>
+      <li><strong>Ask</strong> a specific question.</li>
+      <li><strong>Build</strong> the analysis in R, using AI to help write code.</li>
+      <li><strong>Check</strong> the inputs and question surprising results.</li>
+      <li><strong>State the limits</strong> and what to improve next.</li>
+    </ol>
+  </section>
+
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <h3>Simulating the 2026-27 Champions League</h3>
+    <p class="muted">Personal project, in progress · RStudio · built with AI assistance</p>
+    <p><strong>Question:</strong> how far is PSG likely to go, and how does its title chance compare with other clubs?</p>
+    <p><strong>Method:</strong> each club has an Elo strength rating, match goals follow a Poisson model, and the season is simulated 100,000 times. Penalty shootouts are treated as 50/50. These results use match data through October 14, 2026.</p>
+    <figure><a href="psg-title-odds.png"><img src="psg-title-odds.png" alt="Bar chart of title probability: Arsenal 19.5%, Bayern Munich 17.8%, Barcelona 16.8%, Manchester City 14.4%, Real Madrid 7.7%, Paris Saint-Germain 6.7%" loading="lazy"></a><figcaption>Arsenal ranks first mainly because it has the highest rating entered. This chart ignores results already played and uses random league fixtures.</figcaption></figure>
+    <figure><a href="psg-run-ends.png"><img src="psg-run-ends.png" alt="Bar chart of where PSG's run ends: round of 16 exit 29.4%, quarter-final 23.3%, semi-final 17.2%, lost final 10.5%, champions 10.1%" loading="lazy"></a><figcaption>PSG's own path, including its first two results and remaining fixtures, gives a 10.1% title chance. The two charts differ because of these inputs.</figcaption></figure>
+    <figure><a href="psg-sensitivity.png"><img src="psg-sensitivity.png" alt="Grid showing PSG title probability from 1% to 36% as its rating and the difficulty of the draw change" loading="lazy"></a><figcaption>The title chance moves a lot with PSG's assumed strength and the difficulty of the draw.</figcaption></figure>
+    <p><strong>Next steps:</strong> add performance metrics for every club, update the results and test the model on past seasons.</p>
+
+    <h3>Determinants of Welfare Income</h3>
+    <p class="muted">ECON 301 group project · RStudio · built with AI assistance</p>
+    <p><strong>My role:</strong> I proposed the research question, selected the outcome and explanatory variables, and built the R script, checking and refining AI-generated code.</p>
+    <p><strong>Data:</strong> 2026 ASEC sample of 108,759 people, with welfare income for 2025. Only 566 (0.52%) reported any. These charts are unweighted and describe the sample, so they don't show cause and effect.</p>
+    <figure><a href="welfare-disability.png"><img src="welfare-disability.png" alt="Chart of welfare income by disability status: 1.11% of people with a disability received it, compared with 0.43% without" loading="lazy"></a><figcaption>People with a disability were more likely to report welfare income: 1.11% compared with 0.43%.</figcaption></figure>
+    <figure><a href="welfare-marital.png"><img src="welfare-marital.png" alt="Chart of welfare income by marital status: 1.74% of separated people received it, compared with 0.24% of married people with a spouse present" loading="lazy"></a><figcaption>Separated people had the highest share receiving it (1.74%), and married people with a spouse present the lowest (0.24%).</figcaption></figure>
+    <figure><a href="welfare-education.png"><img src="welfare-education.png" alt="Scatter of recipients' welfare income by years of education with nearly flat fitted lines" loading="lazy"></a><figcaption>Among recipients, the fitted amount changes very little with years of education.</figcaption></figure>
+    <p class="muted">Source: IPUMS CPS, University of Minnesota, www.ipums.org.</p>
+
+    <h3>ERPsim Business Simulation</h3>
+    <p class="muted">Manufacturing and Distribution · SAP, Excel</p>
+    <p>Analyzed financial results across multiple rounds, wrote team strategy playbooks and built Excel workbooks for presentations.</p>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Expected graduation December 2027. Looking for a summer 2027 internship using statistical analysis.</p>
+    <p>Trainer at California Fish Grill (2026). RStudio, Excel, Java and SAP ERP.</p>
+    <p>Marathon finisher, hobbyist DJ (EDM) and chess analysis.</p>
+  </section>
+
+  <footer id="contact"><a href="mailto:pbello8027@sdsu.edu">pbello8027@sdsu.edu</a><br>© 2026 Parker Bello</footer>
+</main>
+</body>
+</html>
