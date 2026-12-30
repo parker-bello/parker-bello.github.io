@@ -37,6 +37,9 @@
   nav{justify-content:flex-end}
   .intro{font-size:1.3rem;line-height:1.5;margin:10px 0 18px}
   .stats{margin:18px 0 4px}
+  #pitch{position:fixed;inset:0;z-index:-1;background:url(pitch.jpg) 50% 0/max(100vw,244vh) auto no-repeat}
+  main{background:var(--bg);min-height:100vh}
+  @media (min-width:900px){main{max-width:800px;padding-left:48px;padding-right:48px}}
 </style>
 </head>
 <body>
@@ -106,7 +109,19 @@
     <p>Marathon finisher, hobbyist DJ, chess analysis, and video game fanatic.</p>
   </section>
 
-  <footer id="contact"><a href="mailto:pbello8027@sdsu.edu">pbello8027@sdsu.edu</a><br>© 2026 Parker Bello</footer>
+  <footer id="contact"><a href="mailto:pbello8027@sdsu.edu">pbello8027@sdsu.edu</a><br>© 2026 Parker Bello<p style="font-size:.8rem">Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milano_-_stadio_Giuseppe_Meazza_-_202209050049.jpeg">Milano - stadio Giuseppe Meazza</a> by POAN68, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and cropped.</p>
+</footer>
 </main>
+<div id="pitch" aria-hidden="true"></div>
+<script>
+  function movePitch(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0;
+    document.getElementById('pitch').style.backgroundPositionY=pct+'%';
+  }
+  addEventListener('scroll',movePitch,{passive:true});
+  addEventListener('resize',movePitch);
+  addEventListener('load',movePitch);
+</script>
 </body>
 </html>
